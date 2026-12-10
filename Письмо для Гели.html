@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Письмо для Гели</title>
+<meta name="claude:search" content="Романтическое электронное письмо в конверте. Нажимаешь на конверт, он открывается, из него выезжает длинное любовное письмо Геле, где автор рассказывает, как сильно её любит. Тёмно-сливовый фон, ягодный конверт, рукописный шрифт, летящие сердечки. Похоже на электронную валентинку.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Lora:ital@0;1&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3dfe4; --bg2:#e9c3cf; --paper:#fffafa; --ink:#4d1024; --soft:#9a4862; --seal:#b3173f; --gold:#b98a3e; --hint:#7d2a47;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#2a0f1d; --bg2:#4a1630; --paper:#fbeef0; --seal:#d12a57; --gold:#d6a85a; --hint:#f0c9d4; }
+}
+:root[data-theme="dark"]{ --bg:#2a0f1d; --bg2:#4a1630; --paper:#fbeef0; --seal:#d12a57; --gold:#d6a85a; --hint:#f0c9d4; }
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(ellipse at 50% 35%,var(--bg2),var(--bg) 72%);font-family:Lora,Georgia,serif;color:var(--ink)}
+.stage{display:grid;justify-items:center;gap:2.2rem;width:100%;padding:16px;perspective:1400px}
+.env{position:relative;width:min(88vw,400px);aspect-ratio:3/2;border:0;background:none;padding:0;cursor:pointer;font:inherit;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.3));margin-top:14vh}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:6px}
+.env > *{position:absolute}
+.back{inset:0;background:#8e0f35;border-radius:6px}
+.note{left:7%;right:7%;top:6%;height:88%;background:var(--paper);border-radius:4px;z-index:1;display:grid;place-items:start center;padding-top:9%;
+  font-family:"Marck Script",cursive;font-size:clamp(1.6rem,7vw,2.2rem);color:var(--seal);transition:transform 1s cubic-bezier(.5,.1,.2,1) .55s;box-shadow:0 -2px 8px rgba(0,0,0,.12)}
+.pocket{inset:0;z-index:2;background:linear-gradient(160deg,#cf2753,#a8133f);border-radius:6px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{left:0;top:0;width:100%;height:56%;z-index:3;background:linear-gradient(#b3173f,#9c1139);clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;transition:transform .7s cubic-bezier(.5,.1,.2,1),z-index 0s .3s}
+.seal{left:50%;top:56%;z-index:4;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a97,var(--seal));
+  display:grid;place-items:center;color:#fff;font-size:clamp(1rem,5vw,1.5rem);box-shadow:0 3px 8px rgba(0,0,0,.4);transition:opacity .3s;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;animation:none}
+.env.open .note{transform:translateY(-58%)}
+.hint{margin:0;font-style:italic;font-size:1.05rem;color:var(--hint);text-align:center}
+.reader{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,6,16,.55);
+  opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.reader.show{opacity:1;visibility:visible;transition:opacity .5s}
+.sheet{width:min(100%,540px);height:94vh;height:94dvh;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .9s cubic-bezier(.5,.1,.2,1);padding:0 7% calc(40px + env(safe-area-inset-bottom,0px));
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(185,138,62,.14) 33px 34px)}
+.reader.show .sheet{transform:none}
+.bar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px 0 4px;background:linear-gradient(var(--paper) 70%,transparent)}
+.close{border:1px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:.95rem;padding:.5rem 1rem;border-radius:99px;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sheet h1{font-family:"Marck Script",cursive;font-weight:400;color:var(--seal);font-size:clamp(2.4rem,11vw,3.3rem);line-height:1.1;margin:.4rem 0 1.2rem}
+.sheet p{font-size:1.1rem;line-height:34px;margin:0 0 34px}
+.sheet .sign{font-family:"Marck Script",cursive;font-size:2rem;line-height:1.3;color:var(--seal);margin-top:10px}
+.heart{position:fixed;bottom:-30px;color:var(--seal);pointer-events:none;animation:rise linear forwards;opacity:.85;z-index:20}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .flap,.note,.sheet,.reader{transition-duration:.01s;transition-delay:0s}
+  .seal{animation:none}.heart{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <button class="env" id="env" aria-label="Открыть конверт с письмом для Гели">
+    <div class="back"></div>
+    <div class="note">Моей Геле ♥</div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal" aria-hidden="true">♥</div>
+  </button>
+  <p class="hint" id="hint">Тебе письмо. Нажми на конверт</p>
+</div>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Письмо для Гели">
+  <div class="sheet" id="sheet">
+    <div class="bar"><button class="close" id="close">Закрыть</button></div>
+    <h1>Моя любимая Геля,</h1>
+    <p>Я долго думал, с чего начать это письмо, и понял, что начинать можно только с главного: я очень, очень сильно тебя люблю.</p>
+    <p>Люблю так, что это не помещается в слова, и всё равно пытаюсь их найти. Люблю твою улыбку, от которой любой день становится легче. Люблю твой смех, твой голос и то, как ты смотришь, когда думаешь, что я не замечаю.</p>
+    <p>С тобой мне спокойно и радостно одновременно. Рядом с тобой я становлюсь лучше: добрее, смелее, внимательнее. Ты умеешь превращать самые обычные дни в тёплые воспоминания, и я бесконечно благодарен тебе за это.</p>
+    <p>Спасибо, что ты рядом, когда трудно, и что радуешься вместе со мной, когда хорошо. Спасибо за твою заботу, терпение и нежность. Я ценю в тебе каждую мелочь, даже те, о которых никогда не говорил вслух.</p>
+    <p>Я хочу, чтобы ты всегда знала: ты для меня самое важное в жизни. Что бы ни случилось, я буду рядом, буду беречь тебя, поддерживать и любить так, как ты этого заслуживаешь. А если получится, то ещё сильнее.</p>
+    <p>Я мечтаю о множестве наших общих дней: о обычных вечерах, о поездках, о смешных разговорах ни о чём и о тихих минутах, когда просто хорошо вдвоём. С тобой всё это кажется мне настоящим счастьем.</p>
+    <p>Если тебе когда-нибудь станет грустно, вспомни это письмо. Помни, что есть человек, который думает о тебе каждый день и каждый день благодарит судьбу за то, что ты у него есть.</p>
+    <p>Я люблю тебя, Геля. Сегодня, завтра и всегда.</p>
+    <p class="sign">Твой любимый ♥</p>
+  </div>
+</div>
+<script>
+(function(){
+  var env=document.getElementById('env'), reader=document.getElementById('reader'), sheet=document.getElementById('sheet'),
+      closeBtn=document.getElementById('close'), hint=document.getElementById('hint'), t=null, h=null;
+  function hearts(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var n=0; clearInterval(h);
+    h=setInterval(function(){
+      var s=document.createElement('span'); s.className='heart'; s.textContent='♥';
+      s.style.left=Math.random()*100+'vw'; s.style.fontSize=(14+Math.random()*26)+'px';
+      s.style.animationDuration=(5+Math.random()*4)+'s';
+      document.body.appendChild(s); setTimeout(function(){s.remove()},9500);
+      if(++n>40) clearInterval(h);
+    },220);
+  }
+  function show(){ reader.classList.add('show'); sheet.scrollTop=0; setTimeout(function(){closeBtn.focus({preventScroll:true})},300); hearts(); }
+  function hide(){ reader.classList.remove('show'); env.focus({preventScroll:true}); hint.textContent='Нажми на конверт, чтобы прочитать снова'; }
+  env.addEventListener('click',function(){
+    if(env.classList.contains('open')){ show(); return; }
+    env.classList.add('open'); hint.textContent='Письмо уже выезжает…';
+    env.setAttribute('aria-label','Открыть письмо для Гели');
+    clearTimeout(t); t=setTimeout(show,2100);
+  });
+  closeBtn.addEventListener('click',hide);
+  reader.addEventListener('click',function(e){ if(e.target===reader) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&reader.classList.contains('show')) hide(); });
+})();
+</script>
+</body>
+</html>
